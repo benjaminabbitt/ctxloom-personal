@@ -1,0 +1,13 @@
+schema_version: 3
+version: 1.0.0
+tags:
+  - workflow
+  - load
+  - builds
+author: ben-abbitt-me
+description: The machine's jobserver — every build, test run and mutation run claims its tokens from steve, the system-wide GNU make jobserver
+notes: |
+  The fragment is tagged `default`: it applies to every project on a
+  machine that runs steve, whatever its stack, because the load it bounds
+  is the machine's, not a project's.
+name: jobserver
