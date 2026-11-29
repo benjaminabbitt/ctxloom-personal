@@ -1,5 +1,4 @@
 ---
-description: 'Claim job tokens from steve, the machine-wide GNU make jobserver at /dev/steve, for every build, test run and mutation run (suggested default: yes).'
 tags:
   - default
   - load
@@ -11,6 +10,11 @@ notes: |-
   for hours. Cherenkov was verified the same day against the real device: a
   run holds one steve token per worker beyond its own, returns them on exit,
   and steve reclaims them after a SIGKILL.
+
+  It has no description on purpose: a description makes a fragment a
+  premise the agent chooses from, and this one binds every session that
+  builds, so it is inlined. The `default` tag puts it in the set `ctxloom
+  init` offers.
 
   Unverified at writing: whether a test runner's own threads (libtest) claim
   tokens. Cargo claims them while it compiles. Item 4 says not to assume.
