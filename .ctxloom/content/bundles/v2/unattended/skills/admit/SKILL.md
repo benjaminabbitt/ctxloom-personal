@@ -20,7 +20,7 @@ to touch, and you are doing it in the few minutes before the human leaves.
 The queue lives in taskloom as a flat dated tag, `queue:<YYYYMMDD>`. Admission
 ROLLS IT FORWARD by ADDING tonight's date to each item admitted.
 
-    taskloom list --tag-query queue:<tonight> --compact
+    taskloom tasks list --tag-query queue:<tonight> --compact --format json
 
 **Do NOT remove earlier dates.** The tag is not single-valued and it is not a
 "current queue" field: a row accumulates the nights it was admitted to, and that

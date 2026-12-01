@@ -63,8 +63,8 @@ delegation fragment); you integrate the result.
   One may hold the root cause, a decision already made, a constraint,
   or evidence that another session is mid-flight in the same files.
   Search by AREA, not just title — a task is often named for its
-  symptom: `taskloom list --term <symbol|path|error>` and
-  `taskloom list --tag-query <area>`. Fold what you find into the plan.
+  symptom: `taskloom tasks list --term <symbol|path|error>` and
+  `taskloom tasks list --tag-query <area>`. Fold what you find into the plan.
 - Tell sub-agents the same: check for open tasks on their target before
   writing code.
 - AS WORK LANDS, scan again. Close a task the change satisfies, stating

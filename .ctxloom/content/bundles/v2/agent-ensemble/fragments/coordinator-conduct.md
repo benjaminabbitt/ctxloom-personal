@@ -99,8 +99,8 @@ child agent (see the delegation fragment) and integrate the result.
   constraint, or evidence that another session is mid-flight in
   the same files. Search by AREA, not just by title — a task
   about your code is often named for its symptom:
-  `taskloom list --term <symbol|path|error>` and
-  `taskloom list --tag-query <area>`. Fold what you find into the
+  `taskloom tasks list --term <symbol|path|error>` and
+  `taskloom tasks list --tag-query <area>`. Fold what you find into the
   plan instead of rediscovering it.
 - Put the same instruction in the prompts you write: a sub-agent
   should check for open tasks covering its target before it starts

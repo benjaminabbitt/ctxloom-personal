@@ -44,7 +44,7 @@ Do not skip this because the human is waiting to go to bed. A bad pre-flight is
 how a night gets wasted.
 
 1. **Establish the queue.** Default source is taskloom:
-   `taskloom list --tag-query <expr> --compact`. The human tags items during
+   `taskloom tasks list --tag-query <expr> --compact --format json`. The human tags items during
    the day; you work what carries the tag. If they named a different source
    (a file, a plan's remaining steps), use that. **The queue is admitted, not
    discovered** — you do not add items to it yourself (see *Queue exhausted*).
@@ -76,7 +76,7 @@ how a night gets wasted.
    `git add -A` across somebody else's in-flight edits is exactly the
    irreversible mistake this run exists to avoid. Committing your own outstanding
    work is hygiene; committing theirs is data loss with a commit message on it.
-5. **Check for other sessions' in-flight work.** `taskloom list` for In
+5. **Check for other sessions' in-flight work.** `taskloom tasks list --status "In Progress"` for In
    Progress items touching your files, and `git worktree list`. Another
    orchestrator may be live in this repo right now. Route around their files;
    note what you avoided.
