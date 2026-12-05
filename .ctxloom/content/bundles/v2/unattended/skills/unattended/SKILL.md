@@ -108,7 +108,10 @@ a smaller version of it, and you do not work around it. You file it and move on.
   changes, and toolchain version bumps.
 - **Prompts.** Any prompt, system message, skill, fragment, or profile text
   that shapes how a model behaves. These are judgement artifacts and they are
-  the human's voice, not yours.
+  the human's voice, not yours. *Mechanical* text in them is the exception:
+  a renamed verb or flag, a typo, a duplicated word, a stale spelling the code
+  settles. Fix it, settle the correct text from the code first, and say what
+  you changed (owner ruling, 2026-12-05).
 - **Schemas, wire formats, and anything persisted to disk.** A change to an
   on-disk format is a migration for every existing user. Config files,
   lockfiles, task logs, transcripts, protobuf/API surfaces.
