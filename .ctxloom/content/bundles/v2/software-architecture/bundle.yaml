@@ -1,0 +1,9 @@
+schema_version: 3
+version: 1.0.0
+tags:
+    - default
+    - architecture
+    - design
+author: ctxloom
+description: Software architecture principles for open, configurable, FOSS systems
+name: software-architecture

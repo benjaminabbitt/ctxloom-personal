@@ -1,4 +1,4 @@
-description: 'Coordinator agent: sequences, brainstorms, and architects; delegates reads/web-search to the finder and substantial work to child agents; rarely edits code. Carries the role, delegation, worktree, and prompt-writing knowledge — deliberately NO development-language bundles. Conduct and software-architecture come from agent-roles#profiles/coordinator, composed beside it.'
+description: 'Coordinator agent: sequences, brainstorms, and architects; delegates reads/web-search to the finder and substantial work to child agents; rarely edits code. Carries the role, delegation, worktree, and prompt-writing knowledge — deliberately NO development-language bundles. Carries the architecture principles (software-architecture, architectural-checks, config-versioning, event-sourcing naming, behavioral interface tests). Conduct and the structural review lens come from agent-roles#profiles/coordinator, composed beside it.'
 bundles:
   - agent-ensemble#fragments/coordinator-conduct
   - agent-ensemble#fragments/delegation
@@ -12,3 +12,8 @@ bundles:
   - developer-mindset#fragments/close-the-turn
   - developer-mindset#skills/reuse-before-write
   - core-practices#fragments/pre-release
+  - software-architecture#fragments/open-extension
+  - architectural-checks#fragments/architectural-checks
+  - config-versioning#fragments/config-versioning
+  - event-sourcing#fragments/event-sourcing-naming
+  - behavioral-interface-test#fragments/behavioral-interface-test
