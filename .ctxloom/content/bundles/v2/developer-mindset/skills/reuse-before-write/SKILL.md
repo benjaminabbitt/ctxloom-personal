@@ -1,6 +1,6 @@
 ---
 name: reuse-before-write
-description: Before adding a new function, method, struct, type or helper, look for existing code that already produces the effect you need — including private, unexported and test-only code. Use whenever you are about to write a new unit of code, and before dispatching an implementer to write one. A second need for a private helper is the signal to raise it, not to copy it.
+description: Before creating any new thing — a function, method, struct, type or helper, or a new mechanism such as a config key or source, a flag, a gate, a credential path or a channel — look for what already does the job, including private, unexported and test-only code and every stage an existing mechanism spans. Use whenever you feel the need to create something new, and before dispatching an implementer or writing a design that would. A second need for a private helper is the signal to raise it, not to copy it; a second way to do a mechanism's job is the signal to extend the first.
 metadata:
   type: workflow
 ---
@@ -34,6 +34,33 @@ might be.
   a documented convention.
 - Use the symbol search you have (serena, an LSP, `git grep`). Don't stop at the
   first miss; try two or three phrasings of the effect.
+
+## 2b. A new mechanism: map every path that already does the job
+
+A mechanism is more than a unit: it is a way for the system to get, decide or
+deliver something — a config key or source, a credential path, a flag, a gate,
+a channel. It lives in several stages, and an existing one may own any of them.
+One grep for the effect will find one stage and miss the rest.
+
+- Name the JOB, not your design: "how a run gets its credential", not "a file
+  source for env templates".
+- Find every path that does that job today, at every stage: where it is
+  configured, where it is validated or gated, where it is applied at runtime,
+  where it is reported (doctor, status, help), and how it crosses boundaries
+  (child processes, containers, other hosts).
+- For each path, note who reads it and when. A new source that the gate does
+  not see, or the report does not show, is a second truth: the system will
+  judge one and act on the other.
+- Extend the existing mechanism. If it cannot take the change, say why before
+  adding a second one, and put the overlap in front of the human first.
+- Before telling anyone how to use the result, trace those instructions end to
+  end through every stage above. Instructions that pass the stage you built and
+  fail the one you did not look at are wrong.
+
+Measured: a token-file source was added as an env template beside an existing
+`auth:` block, a credential gate and an env-carrier path, none of which it
+touched. The gate kept reading the raw environment, so the setup instructions
+given for the new source would have been refused before launch.
 
 ## 3. Decide from what you found
 
