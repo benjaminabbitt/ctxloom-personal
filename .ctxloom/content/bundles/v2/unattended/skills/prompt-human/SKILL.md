@@ -73,7 +73,7 @@ six. Any `human:` key means the row lands in the queue a PERSON WORKS FROM —
 work that trips an unattended stop condition. Those are two different sets, and
 the second is much larger. A row can have every question settled and still be
 human-only: prompt, skill, fragment and profile text are the human's voice;
-signing keys, dependency changes, schema and on-disk format changes, cross-repo
+dependency changes, schema and on-disk format changes, cross-repo
 moves, anything needing credentials or a live multi-process run, and anything
 whose only evidence is a person looking at it all qualify with no open question
 anywhere in the text.
@@ -88,7 +88,7 @@ key that says why before removing it.
 
 Measured: applying the wrong test to this project's backlog stripped the flat
 `human` tag from 28 rows in one pass, on rows whose remaining work included
-editing signed bundle text and rebuilding a container image. It was caught by
+editing bundle text and rebuilding a container image. It was caught by
 the human, not by the sweep. When in doubt the answer is to leave the `human:`
 key on: a needless row costs one glance, and a dropped one costs the work.
 

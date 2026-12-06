@@ -73,16 +73,10 @@ undeclared.
 
 ## One file, one version
 
-Something published and signed as a unit — a package of many files — carries
+Something published as a unit — a package of many files — carries
 ONE version, on its manifest or envelope, and that version's migrations may
 reshape any file in the unit. Its member files carry no key of their own; two
-version sources inside one signature can disagree.
-
-## Signed content
-
-Verify the signature over the bytes exactly as received, then migrate in
-memory. A migration is never re-signed implicitly; writing migrated signed
-content back means re-signing it, and that is the signer's act.
+version sources inside one unit can disagree.
 
 ## One implementation
 

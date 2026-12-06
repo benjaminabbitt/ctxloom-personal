@@ -115,8 +115,8 @@ a smaller version of it, and you do not work around it. You file it and move on.
 - **Schemas, wire formats, and anything persisted to disk.** A change to an
   on-disk format is a migration for every existing user. Config files,
   lockfiles, task logs, transcripts, protobuf/API surfaces.
-- **Trust, signing, credentials, secrets.** Signed preimages, key handling,
-  verification order, credential paths. A wrong call here is a security hole
+- **Trust, credentials, secrets.** Key handling, trust outcomes,
+  credential paths. A wrong call here is a security hole
   that looks exactly like a cleanup.
 - **Deleting anything that breaks a public contract.**
 
