@@ -13,6 +13,11 @@ notes: |-
   The description doubles as the one-line question `ctxloom init` puts to the
   person, so it is phrased as an offer. Tools are named per ecosystem as
   examples; none is the recommendation.
+
+  The OS-code section is an owner ruling (2026-12-07), made when ctxloom's
+  pseudo-terminal became a port with a Unix adapter: OS code is allowed only
+  in allowlisted platform-adapter units, each entry scoped to one unit, with
+  a reason. rust-support's os-gates template implements it for Rust.
 ---
 # Architectural checks
 
@@ -44,6 +49,34 @@ on. Then check that mechanically.
   (from, to, the rule it breaks) and nothing else.
 - Self-test the checker against a small fixture with a known violation, so a
   checker that silently passes everything goes red.
+
+## OS-specific code is a layer too
+
+Code that only works on one operating system is a dependency like any other,
+and it gets the same treatment: confine it, name the exceptions, and check it.
+"OS-specific" means three things:
+- a check on the OS in code (`cfg(target_os)`, `#[cfg(unix)]`, a Go build
+  tag, `runtime.GOOS`, `sys.platform`);
+- a platform-only API (Rust's `std::os::`, `syscall`, `os.fork`);
+- a dependency declared for one platform only.
+
+- The core, the application, the harness and the tests stay OS-free. Where they
+  need something the OS provides (a pseudo-terminal, a process tree, a CPU
+  clock), they depend on a port: an interface that says what is needed, not
+  how one OS does it.
+- Each OS gets an adapter behind that port, in its own unit (crate, package,
+  module), e.g. a Unix pty adapter now and a Windows ConPTY one later. The port
+  does not assume the first adapter's OS.
+- Which adapter is built is chosen at build time by a feature or build flag
+  naming the adapter (e.g. a cargo feature). It is not chosen by OS checks
+  scattered through callers. With no adapter enabled, what needs it skips and
+  says so.
+- OS-specific code is allowed only in platform-adapter units on the gate's
+  allowlist. Each entry is scoped to ONE unit and carries its reason. An entry
+  never widens to a directory, a pattern or the whole workspace.
+- The gate fails on OS-specific code anywhere else, tests included. Its
+  self-test holds a fixture with OS code outside an allowed unit, so a gate that
+  passes everything goes red.
 
 ## Tools, as examples
 
