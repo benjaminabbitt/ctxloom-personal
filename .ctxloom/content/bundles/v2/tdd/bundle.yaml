@@ -1,5 +1,5 @@
 schema_version: 3
-version: 1.0.0
+version: 1.1.0
 tags:
   - default
   - tdd
@@ -18,4 +18,40 @@ notes: |
   the design is decided), admit (red tests are written and reviewed during
   admission, because nobody reviews at 3am) and unattended (the run
   implements only against reviewed red tests).
+
+  The writing-tests fragment is the owner's rules for an LLM writing the
+  tests, loaded on its premise (a fragment's `description`), not always:
+  the bundle's `default` tag does not override a fragment's premise.
+
+  Process controls for the human or harness, not the agent:
+  - Lock test files read-only (permissions or a pre-edit hook) once the
+    red phase is done for that test.
+  - Consider writing tests and implementation in separate sessions, so
+    the implementing agent cannot quietly reshape the tests.
+
+  Sources and confidence for writing-tests. Practitioner blogs, not
+  peer-reviewed research:
+  - Claude over-mocks, so tests verify mocks: corroborated by 2+
+    independent sources (localskills.sh blog; DEV Community "Create
+    Reliable Unit Tests with Claude Code").
+  - Output skews to happy-path tests with weak assertions: corroborated
+    (overlaps "tests that always pass") ("How to Use Claude to Write Unit
+    Tests That Catch Real Bugs"; "Using Claude to Write Automated Tests:
+    Prompts, Patterns, and Pitfalls").
+  - Claude Code may modify tests to be less specific or to match buggy
+    code: single source, reporting Anthropic engineers' warning, not
+    independently verified ("Mastering LLM-Generated Tests with Claude
+    Code").
+  - A decent mutation score can still miss critical paths: single
+    hands-on source (On Test Automation, "Writing tests with Claude Code
+    - part 1").
+  - Write tests from the spec, not the implementation: single source,
+    moot under TDD (Michael Brown, Medium).
+  - Use mutation testing or invert a condition to confirm tests fail;
+    delete tests that catch nothing: two sources (Exam-Labs CCA-F
+    article; "Write a Full Test Suite with Claude Code in One Prompt").
+  - Not sourced, generated as common practice: the "name the bug"
+    pre-step, assertion-strength rules, edge-case checklist,
+    one-failing-test-at-a-time, read-only test files, separate sessions,
+    redundancy review. Reasonable defaults, not evidence-backed findings.
 name: tdd
