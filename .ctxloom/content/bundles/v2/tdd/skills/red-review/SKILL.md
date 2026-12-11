@@ -36,11 +36,22 @@ code agrees with itself.
    you could not settle (an unwritable test is an open question; raise it,
    don't guess). Point at the commit, not at prose.
 4. **Implement only after they approve.** Their changes go into the tests
-   first, then the code.
+   first, then the code. On approval, lock the tests: run
+   `ltk lock --commit <red commit>` and commit `.ltk/locks.yaml`. From then
+   on an Edit to a locked test is refused, and `just lint`
+   (`lint-test-locks`) fails if one changes by any other route. If a locked
+   test needs a change, stop and ask the human, and say whether it is
+   COMPILE-ONLY (a renamed import, path or signature, with no assertion,
+   input or expected value touched) or substantive. The hook can't tell the
+   two apart, so the human runs `ltk unlock <path>` in their own terminal
+   (agent shells are refused). After the approved edit, show the diff and
+   relock with `ltk lock <path>`.
 5. **Don't edit a reviewed test's assertions to make it pass.** If the
    implementation shows a reviewed test is wrong, that's a finding: stop
    and bring it back to the human. Fixing a test that doesn't compile, or
-   its setup, is fine; changing what it asserts is not.
+   its setup, is fine; changing what it asserts is not. The lock enforces
+   this: don't work around a refusal with a shell write, because
+   `just lint` catches it.
 
 ## Scope
 
@@ -57,7 +68,18 @@ The brief names the reviewed red commit as the spec and carries rule 5:
 the implementer makes those tests pass and escalates rather than editing
 their assertions. A brief that says "write tests and implement" produces
 implementation-first work with tests appended. If the red tests aren't
-reviewed yet, dispatch the red-writing alone and stop there.
+reviewed yet, dispatch the red-writing alone and stop there. Branch the
+child from the locked red commit, so `.ltk/locks.yaml` is in its checkout.
+
+## Before landing
+
+Once the implementation is green, `git rm .ltk/locks.yaml` and commit. The
+landing gate (`closeout-ratchet`) refuses to land with the file present.
+
+## Reviewing
+
+A test inline in a production file can't be locked (`ltk lock` refuses), so
+move it to `<file>.test.rs` first.
 
 ## Unattended runs
 
