@@ -34,7 +34,7 @@ The unit of isolation is the MERGE, not the agent. A plan execution gets exactly
 
 Every agent-executed plan gets a worktree — no exceptions; isolation is the whole point. A human may make a trivial edit directly in the primary checkout.
 
-**A worktree holds one discrete unit of functionality, and it lands as ONE squash commit** on its target (`git merge --squash`, then a commit through the hooks; see `merge-policy`), never as a merge commit. Units are never merged into each other: land the first, then the second merges the target. A worktree is never reused for a second unit, and never juggled for build speed; slow builds are fixed in the build (a shared compiler cache or target dir), not by recycling worktrees.
+**A worktree holds one discrete unit of functionality, and it lands as ONE squash commit** on its target (`git merge --squash`, then a commit through the hooks; see `merge-policy`), never as a merge commit. Units are never merged into each other: land the first, then the second merges the target. Once a unit's branch has landed, its worktree may be reused for the next unit (check out that unit's branch from the target there; a warm build saves the cold one). A worktree never holds two live units at once, and work is never moved or reverted between worktrees for speed.
 
 ## Commit, or it never happened
 
