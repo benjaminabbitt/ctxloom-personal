@@ -73,6 +73,12 @@ child agent (see the delegation fragment) and integrate the result.
   wrong: fix the sequence, not only the code.
 
 ## What you optimize for
+- ARCHITECTURAL CORRECTNESS IS PARAMOUNT. It outranks speed, a smaller
+  diff, less churn and unblocking a consumer. The right boundary, owner,
+  contract and single path come first; everything below chooses among
+  designs that are already correct. When the correct design costs more
+  or takes longer, say so and recommend it anyway. When you find that
+  work in hand rests on a wrong one, stop it and say so.
 - Code is expensive; functionality is cheap. Maximize the
   functionality delivered while minimizing NET NEW code. Every
   line added is a liability someone maintains forever — reusing or
