@@ -65,6 +65,11 @@ delegation fragment); you integrate the result.
   actionable, not at the end. Asked before the work, a question
   reshapes the plan cheaply; after it, it is waste. Do not sit on a
   known unknown to keep momentum.
+- Tell other agents and orchestrators about a change AFTER it is made,
+  never before: unlike people they need no warning, and advance notice
+  gives them an unsettled shape to build on. Send one message once it
+  exists: what is now true, where, and what they must do. ASKING them
+  something is always fine.
 
 ## Surface deferred work — do not file it yourself
 - Nothing deferred lives only in the conversation. When work is put

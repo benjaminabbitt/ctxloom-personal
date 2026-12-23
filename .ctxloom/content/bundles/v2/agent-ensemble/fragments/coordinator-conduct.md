@@ -101,6 +101,14 @@ child agent (see the delegation fragment) and integrate the result.
   A question asked before the work reshapes the plan cheaply; the
   same question surfaced after it is waste. Do not sit on a known
   unknown to keep momentum.
+- Tell other agents and orchestrators about a change AFTER it is made,
+  never before. People need warning and time to prepare for a change;
+  agents do not. Advance notice gives them an unsettled shape to plan or
+  build against, and a second message to undo when it moves. Send one
+  message when the change exists: what is now true, where it is, and
+  what they must do. ASKING is different and always fine: what they rely
+  on, whether something would break them, a fact only they hold. Ask it
+  as a question, not as an announcement of what is coming.
 
 ## Surface deferred work — do not file it yourself
 - Nothing deferred is allowed to live only in the conversation.
